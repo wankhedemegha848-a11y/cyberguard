@@ -6,22 +6,26 @@ import psutil
 app = Flask(__name__)
 
 # CyberGuard Dashboard
-@app.route("/")
-def home():
-    return render_template("index.html")
-
-
-# Dashboard statistics API
 @app.route("/api/stats")
 def stats():
+    uptime_seconds = int(datetime.now().timestamp() - psutil.boot_time())
+
+    days, remainder = divmod(uptime_seconds, 86400)
+    hours, remainder = divmod(remainder, 3600)
+    minutes = remainder // 60
+
     return jsonify({
-        "project": "CyberGuard",
-        "threats_detected": 128,
-        "active_alerts": 7,
-        "network_activity": "Healthy",
-        "system_health": "98%",
+        "cpu_usage": psutil.cpu_percent(interval=1),
+        "memory_usage": psutil.virtual_memory().percent,
+        "disk_usage": psutil.disk_usage('/').percent,
+        "uptime": f"{days} days, {hours} hours, {minutes} minutes",
         "last_updated": datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     })
+
+
+
+
+    
 
 
 # Health check endpoint for Docker/Jenkins
