@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberGuard | Security Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>🛡 CyberGuard</h2>
+    <p class="subtitle">SECURITY CENTER</p>
+
+    <nav>
+        <a class="active" href="/">Dashboard</a>
+        <a href="#threats">Threat Detection</a>
+        <a href="#network">Network Activity</a>
+        <a href="#alerts">Security Alerts</a>
+        <a href="#system">System Health</a>
+    </nav>
+
+    <div class="sidebar-footer">
+        <span class="status-dot"></span> All Systems Online
+    </div>
+</div>
+
+<main class="main-content">
+
+    <header class="topbar">
+        <div>
+            <h1>Security Dashboard</h1>
+            <p>Monitor your security environment in real time.</p>
+        </div>
+        <div class="user-info">Administrator</div>
+    </header>
+
+    <section class="welcome">
+        <div>
+            <h2>Welcome to CyberGuard</h2>
+            <p>Your security operations overview</p>
+        </div>
+        <span class="live-badge">● LIVE MONITORING</span>
+    </section>
+
+    <section class="stats-grid" id="threats">
+
+        <div class="stat-card">
+            <p>Threats Detected</p>
+            <h2 id="threats-count">128</h2>
+            <span>Security events detected</span>
+        </div>
+
+        <div class="stat-card">
+            <p>Active Alerts</p>
+            <h2 id="alerts-count">7</h2>
+            <span>Require attention</span>
+        </div>
+
+        <div class="stat-card" id="network">
+            <p>Network Activity</p>
+            <h2 id="network-status">Healthy</h2>
+            <span>Network status</span>
+        </div>
+
+        <div class="stat-card" id="system">
+            <p>System Health</p>
+            <h2 id="system-health">98%</h2>
+            <span>Overall system status</span>
+        </div>
+
+    </section>
+
+    <section class="content-grid">
+
+        <div class="panel">
+            <h3>Threat Activity Overview</h3>
+            <canvas id="threatChart"></canvas>
+        </div>
+
+        <div class="panel" id="alerts">
+            <h3>Recent Security Alerts</h3>
+
+            <div class="alert-item critical">
+                <strong>Critical Alert</strong>
+                <p>Suspicious login attempt detected</p>
+            </div>
+
+            <div class="alert-item warning">
+                <strong>Warning</strong>
+                <p>Unusual network traffic detected</p>
+            </div>
+
+            <div class="alert-item success">
+                <strong>System Secure</strong>
+                <p>No major system vulnerabilities reported</p>
+            </div>
+        </div>
+
+    </section>
+
+    <footer>
+        CyberGuard Security Monitoring Dashboard | Demo Data
+    </footer>
+
+</main>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
